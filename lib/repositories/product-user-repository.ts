@@ -5,6 +5,8 @@
  * and latest submission tracking.
  */
 
+import { FORM_SLUGS } from "@/lib/constants/forms";
+
 export interface ProductUser {
   id: string;
   email: string;
@@ -30,7 +32,7 @@ export async function linkSubmission(
   submissionId: string
 ): Promise<void> {
   switch (formSlug) {
-    case "discovery_finder_v1":
+    case FORM_SLUGS.DISCOVERY_FINDER:
       // CRITICAL: Discovery Finder sets BOTH flags and BOTH latest IDs
       // because there is no hasDiscoveryFinderSubmission column.
       await updateUser(userId, {
@@ -41,14 +43,14 @@ export async function linkSubmission(
       });
       break;
 
-    case "activity_finder_v1":
+    case FORM_SLUGS.ACTIVITY_FINDER:
       await updateUser(userId, {
         hasActivityFinderSubmission: true,
         latestActivityFinderSubmissionId: submissionId,
       });
       break;
 
-    case "event_finder_v1":
+    case FORM_SLUGS.EVENT_FINDER:
       await updateUser(userId, {
         hasEventFinderSubmission: true,
         latestEventFinderSubmissionId: submissionId,
@@ -71,11 +73,11 @@ export async function getLatestSubmission(
   formSlug: string
 ): Promise<string | undefined> {
   switch (formSlug) {
-    case "discovery_finder_v1":
+    case FORM_SLUGS.DISCOVERY_FINDER:
       return user.latestActivityFinderSubmissionId;
-    case "activity_finder_v1":
+    case FORM_SLUGS.ACTIVITY_FINDER:
       return user.latestActivityFinderSubmissionId;
-    case "event_finder_v1":
+    case FORM_SLUGS.EVENT_FINDER:
       return user.latestEventFinderSubmissionId;
     default:
       return undefined;

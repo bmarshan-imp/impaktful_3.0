@@ -5,6 +5,7 @@
  */
 
 import type { ProductUser } from "@/lib/repositories/product-user-repository";
+import { FORM_SLUGS } from "@/lib/constants/forms";
 
 /**
  * Triggers an on-demand recommendation refresh for a user.
@@ -16,9 +17,9 @@ export async function triggerOnDemandRecommendation(
 ): Promise<{ triggered: boolean; reason?: string }> {
   // Check if user has filled the form
   const hasForm =
-    (formSlug === "activity_finder_v1" && user.hasActivityFinderSubmission) ||
-    (formSlug === "event_finder_v1" && user.hasEventFinderSubmission) ||
-    (formSlug === "discovery_finder_v1" && user.hasActivityFinderSubmission);
+    (formSlug === FORM_SLUGS.ACTIVITY_FINDER && user.hasActivityFinderSubmission) ||
+    (formSlug === FORM_SLUGS.EVENT_FINDER && user.hasEventFinderSubmission) ||
+    (formSlug === FORM_SLUGS.DISCOVERY_FINDER && user.hasActivityFinderSubmission);
 
   if (!hasForm) {
     return {

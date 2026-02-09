@@ -3,7 +3,7 @@
  *
  * Unified form replacing both activity_finder_v1 and event_finder_v1.
  * Slug: discovery_finder_v1, customer-facing title: "Activity Finder"
- * 13 screens, 14 questions.
+ * 13 screens, 16 FormQuestion nodes (12 single-question screens + 4 in contact screen).
  */
 
 import { FormDefinition } from "./types";

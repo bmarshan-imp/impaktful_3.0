@@ -7,6 +7,10 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { FORM_SLUGS } from "@/lib/constants/forms";
+import { getFormDefinition } from "@/lib/form/registry";
+
+/** All known form slug values for validation. */
+const VALID_FORM_SLUGS = new Set(Object.values(FORM_SLUGS));
 
 /**
  * Checks if a form slug supports in-app recommendations.
@@ -31,17 +35,19 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate formSlug against known forms
+    if (!VALID_FORM_SLUGS.has(formSlug) && !getFormDefinition(formSlug)) {
+      return NextResponse.json(
+        { error: `Unknown form slug: ${formSlug}` },
+        { status: 400 }
+      );
+    }
+
     // Store submission
     const submissionId = crypto.randomUUID();
-    const submission = {
-      id: submissionId,
-      formSlug,
-      answers,
-      userId,
-      createdAt: new Date().toISOString(),
-    };
 
     // TODO: Persist submission to database
+    // const submission = { id: submissionId, formSlug, answers, userId, createdAt: new Date().toISOString() };
 
     // Trigger in-app pipeline if supported
     if (supportsInAppRecommendations(formSlug)) {

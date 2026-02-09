@@ -391,6 +391,24 @@ describe("extractCadence", () => {
     expect(extractCadence({ cadence: "both" })).toBe("both");
   });
 
+  it("should extract from legacy Activity Finder q4_cadence one_off", () => {
+    expect(extractCadence({ q4_cadence: "one_off" })).toBe("one-off");
+  });
+
+  it("should extract from legacy Activity Finder q4_cadence ongoing", () => {
+    expect(extractCadence({ q4_cadence: "ongoing" })).toBe("ongoing");
+  });
+
+  it("should extract from legacy Activity Finder q4_cadence both", () => {
+    expect(extractCadence({ q4_cadence: "both" })).toBe("both");
+  });
+
+  it("should prefer Discovery Finder cadence over legacy q4_cadence", () => {
+    expect(
+      extractCadence({ cadence: "oneoff", q4_cadence: "ongoing" })
+    ).toBe("one-off");
+  });
+
   it("should return undefined when no cadence field", () => {
     expect(extractCadence({})).toBeUndefined();
   });

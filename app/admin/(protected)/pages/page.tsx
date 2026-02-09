@@ -6,10 +6,12 @@
 
 "use client";
 
-const FORM_SLUGS = [
-  { value: "discovery_finder_v1", label: "Discovery Finder V1" },
-  { value: "activity_finder_v1", label: "Activity Finder V1" },
-  { value: "event_finder_v1", label: "Event Finder V1" },
+import { FORM_SLUGS } from "@/lib/constants/forms";
+
+const FORM_SLUG_OPTIONS = [
+  { value: FORM_SLUGS.DISCOVERY_FINDER, label: "Discovery Finder V1" },
+  { value: FORM_SLUGS.ACTIVITY_FINDER, label: "Activity Finder V1" },
+  { value: FORM_SLUGS.EVENT_FINDER, label: "Event Finder V1" },
 ];
 
 export default function AdminPagesPage() {
@@ -27,7 +29,7 @@ export default function AdminPagesPage() {
           defaultValue=""
         >
           <option value="">All forms</option>
-          {FORM_SLUGS.map((form) => (
+          {FORM_SLUG_OPTIONS.map((form) => (
             <option key={form.value} value={form.value}>
               {form.label}
             </option>

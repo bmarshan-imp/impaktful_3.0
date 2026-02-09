@@ -234,20 +234,34 @@ export function extractWeeklyHours(
 
 /**
  * Extract activity cadence preference (one-off, ongoing, both).
- * New for Discovery Finder V1.
+ * Discovery Finder uses "cadence", legacy Activity Finder uses "q4_cadence".
  */
 export function extractCadence(
   answers: Record<string, unknown>
 ): string | undefined {
+  // Discovery Finder V1
   const cadence = answers["cadence"];
-  if (!cadence) return undefined;
+  if (cadence) {
+    const mapping: Record<string, string> = {
+      oneoff: "one-off",
+      ongoing: "ongoing",
+      both: "both",
+    };
+    return mapping[String(cadence)] ?? String(cadence);
+  }
 
-  const mapping: Record<string, string> = {
-    oneoff: "one-off",
-    ongoing: "ongoing",
-    both: "both",
-  };
-  return mapping[String(cadence)] ?? String(cadence);
+  // Legacy Activity Finder
+  const legacyCadence = answers["q4_cadence"];
+  if (legacyCadence) {
+    const legacyMapping: Record<string, string> = {
+      one_off: "one-off",
+      ongoing: "ongoing",
+      both: "both",
+    };
+    return legacyMapping[String(legacyCadence)] ?? String(legacyCadence);
+  }
+
+  return undefined;
 }
 
 /**

@@ -12,7 +12,7 @@ export interface TestPersona {
 }
 
 /**
- * Discovery Finder test persona with all 14 fields filled.
+ * Discovery Finder test persona with all answer fields filled.
  */
 export const DISCOVERY_FINDER_PERSONA: TestPersona = {
   name: "Discovery Finder Test User",

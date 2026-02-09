@@ -6,6 +6,7 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
+import { FORM_SLUGS } from "@/lib/constants/forms";
 
 interface RouteParams {
   params: { id: string };
@@ -26,26 +27,26 @@ export async function GET(_request: NextRequest, { params }: RouteParams) {
     const allSubmissions: unknown[] = []; // placeholder
 
     const activityFinderSubmissions = (allSubmissions as { formSlug: string }[]).filter(
-      (s) => s.formSlug === "activity_finder_v1"
+      (s) => s.formSlug === FORM_SLUGS.ACTIVITY_FINDER
     );
     const eventFinderSubmissions = (allSubmissions as { formSlug: string }[]).filter(
-      (s) => s.formSlug === "event_finder_v1"
+      (s) => s.formSlug === FORM_SLUGS.EVENT_FINDER
     );
     const discoveryFinderSubmissions = (allSubmissions as { formSlug: string }[]).filter(
-      (s) => s.formSlug === "discovery_finder_v1"
+      (s) => s.formSlug === FORM_SLUGS.DISCOVERY_FINDER
     );
 
     // Filter preference sets
     const allPreferences: unknown[] = []; // placeholder
 
     const activityFinderPreferences = (allPreferences as { formSlug: string }[]).filter(
-      (p) => p.formSlug === "activity_finder_v1"
+      (p) => p.formSlug === FORM_SLUGS.ACTIVITY_FINDER
     );
     const eventFinderPreferences = (allPreferences as { formSlug: string }[]).filter(
-      (p) => p.formSlug === "event_finder_v1"
+      (p) => p.formSlug === FORM_SLUGS.EVENT_FINDER
     );
     const discoveryFinderPreferences = (allPreferences as { formSlug: string }[]).filter(
-      (p) => p.formSlug === "discovery_finder_v1"
+      (p) => p.formSlug === FORM_SLUGS.DISCOVERY_FINDER
     );
 
     // Get latest preference for each form type

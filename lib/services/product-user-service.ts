@@ -5,6 +5,7 @@
  */
 
 import type { ProductUser } from "@/lib/repositories/product-user-repository";
+import { FORM_SLUGS } from "@/lib/constants/forms";
 
 /**
  * Checks if a user has filled a specific form.
@@ -15,11 +16,11 @@ export function hasFilledForm(
   formSlug: string
 ): boolean {
   switch (formSlug) {
-    case "discovery_finder_v1":
+    case FORM_SLUGS.DISCOVERY_FINDER:
       return user.hasActivityFinderSubmission;
-    case "activity_finder_v1":
+    case FORM_SLUGS.ACTIVITY_FINDER:
       return user.hasActivityFinderSubmission;
-    case "event_finder_v1":
+    case FORM_SLUGS.EVENT_FINDER:
       return user.hasEventFinderSubmission;
     default:
       return false;
